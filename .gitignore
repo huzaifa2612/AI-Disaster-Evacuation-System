@@ -1,0 +1,36 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Private environment files
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files and logs
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Duplicate evaluation archive
+final_evaluation_results.zip
+
+# External reference material pending permission review
+documents/redcross_flood.pdf
+rag_data/

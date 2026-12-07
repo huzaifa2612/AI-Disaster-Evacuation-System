@@ -1,0 +1,82 @@
+{
+  "source": "SYNTHETIC simulation; not real flood forecasting",
+  "evaluation_split": "test",
+  "frozen_experiment": {
+    "selected_regression": "linear_regression",
+    "selected_sequence_model": "rnn",
+    "selection_rule": "Lowest validation RMSE, then MAE, then alphabetical name.",
+    "sequence_evaluation": "One-step prediction using observed past values; not recursive forecasting.",
+    "training_scikit_learn": "1.9.1",
+    "artifact_hashes": {
+      "models/regression/mean_baseline.joblib": "ed24331ac0b51e3c9bc60dd707b3b3ac39fa0a85bdc6bc83c51f748614704f65",
+      "models/regression/linear_regression.joblib": "12877d365aa4e9283095224581af993cf39312e2d0316e5c5a38697978b6c4f5",
+      "models/regression/decision_tree.joblib": "e291f62c7e8ff41f64c2421fd63080ebfed5e1ef6be8523027930f1826a7a83d",
+      "models/regression/experiment.json": "8fe918e2dd94a8c1331ddda440cc25f2ec3f55efe6852fb596bab4a02d9a4626",
+      "models/regression/validation_metrics.csv": "93956c46b79629067d96fd504e7f7287e51975cccb83cd7d73fbfd9a2592bd90",
+      "models/rnn/weights.npz": "6217cc6bdc39fccd7f315f874bdf3671bc222b531f4379964c9c3204a42c22f6",
+      "models/rnn/scalers.joblib": "c6654338bd77ee829d6250dbe0e992a8c085b84889c0f2867ad555983f085504",
+      "models/rnn/experiment.json": "e830590a5ddb98f81ee349d2cb5330665d9be7b65440fec2c29f8f862c97921e",
+      "models/rnn/validation_comparison.csv": "9a4da8077f00151db704ca922af718a71e1be0c18ef10ed16c6e5178d701694b",
+      "simple_rnn.py": "021b0939a7eb3b83bf3adff0317fcbbf42a08e7e7f53bd71b6e695c0d5da09f1",
+      "train_rnn.py": "8f32ae122e9d441fbe88d2e6c10252f0e6a86b2610dd5604226eb3576c379d25",
+      "train_classifiers.py": "62cedc7a685dd6741e9c2f8f84da3c471da021fe38f9590646d7b71f575eec6d",
+      "final_numeric_test.py": "5f8cf5f223cd634e87b49f7ca23d39417b4ae2b498110d6b10fd02c7b4bdd671",
+      "ml_data/metadata.json": "d1cc467762b553807fc3e63c2d465067f384624330f1fc810123c71400687a14",
+      "sequence_data/metadata.json": "787dbd4181b9238c2cb73053f6f7eedff4b63b3fb90fe31c64f6b0d4b16858f3"
+    },
+    "data_hashes": {
+      "ml_data": {
+        "train": "cb6262ac09422b3284bef094b66757c639bb030d2221f71c70a523e10aa8e4a0",
+        "validation": "80ccca58f3cdecfda6428af42f67a4053283eed1486888636c596f928cf00c30",
+        "test": "02e8e50041e04e0356d32992f47608473582faa06c4b874b68e2ea1d8ed838f7"
+      },
+      "sequence_data": {
+        "train": "69e3a2ece5d82b18af1685d9c0c35db85fc7c79c7f3e9323adbdd72ba7846c70",
+        "validation": "35a6d780b5edd33bf0dc2153cef37c23815a7092a2619acc44a16064f4f795ac",
+        "test": "f708ead75f354563f0298defaaf672b24dbf945a77ecbb3f7299ee2e96d91dd5"
+      }
+    }
+  },
+  "regression": {
+    "rows": 150,
+    "scenarios": 30,
+    "metrics": [
+      {
+        "Model": "mean_baseline",
+        "MAE_m": 0.8422925676190477,
+        "RMSE_m": 0.9550830822076788,
+        "R2": -0.015431518702158975
+      },
+      {
+        "Model": "linear_regression",
+        "MAE_m": 0.2545003495497872,
+        "RMSE_m": 0.3218364208030043,
+        "R2": 0.8846975024646266
+      },
+      {
+        "Model": "decision_tree",
+        "MAE_m": 0.2675617368789412,
+        "RMSE_m": 0.3377027954471106,
+        "R2": 0.8730485556147084
+      }
+    ]
+  },
+  "sequence": {
+    "windows": 1050,
+    "events": 30,
+    "metrics": [
+      {
+        "Model": "persistence_baseline",
+        "MAE_m": 0.03639390476190476,
+        "RMSE_m": 0.04632908990503236,
+        "R2": 0.9880168788718356
+      },
+      {
+        "Model": "rnn",
+        "MAE_m": 0.03170826832575951,
+        "RMSE_m": 0.03971008306466856,
+        "R2": 0.9911963249831394
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source": "SYNTHETIC simulation",
+  "fit_split": "train",
+  "features": [
+    "water_depth_m",
+    "rainfall_mm",
+    "building_vulnerability",
+    "vulnerable_fraction",
+    "route_access_ratio"
+  ],
+  "aggregation": "Mean of observations per scenario",
+  "n_clusters": 3,
+  "cluster_count_reason": "Fixed comparison; not claimed optimal",
+  "train_sha256": "cb6262ac09422b3284bef094b66757c639bb030d2221f71c70a523e10aa8e4a0",
+  "score_scope": "Descriptive silhouette on fitted training scenarios",
+  "risk_labels_used_for_clustering": false,
+  "test_evaluated": false
+}

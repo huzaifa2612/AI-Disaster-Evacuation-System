@@ -1,0 +1,22 @@
+{
+  "source": "SYNTHETIC simulation; not real flood forecasting",
+  "features": [
+    "rainfall_mm",
+    "water_depth_m"
+  ],
+  "window": 5,
+  "hidden_units": 4,
+  "seed": 42,
+  "epochs_run": 500,
+  "learning_rate": 0.03,
+  "selected_epoch": 500,
+  "checkpoint_rule": "Lowest validation MSE; epoch 1 and every 10 epochs",
+  "evaluation": "One-step prediction using observed past values",
+  "train_windows": 4900,
+  "validation_windows": 1050,
+  "test_evaluated": false,
+  "data_hashes": {
+    "train": "69e3a2ece5d82b18af1685d9c0c35db85fc7c79c7f3e9323adbdd72ba7846c70",
+    "validation": "35a6d780b5edd33bf0dc2153cef37c23815a7092a2619acc44a16064f4f795ac"
+  }
+}

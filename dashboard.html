@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disaster Evacuation Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #172b44;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #123255;
+  color: white;
+  padding: 26px;
+}
+header div, main {
+  max-width: 1120px;
+  margin: auto;
+}
+h1 { margin: 0 0 8px; font-size: 26px; }
+header p { margin: 0; color: #d4e4f4; }
+main { padding: 24px 18px; }
+.toolbar {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+button {
+  background: #1464b7;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: wait; }
+#status { font-size: 14px; min-height: 20px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.card, .panel {
+  background: white;
+  border: 1px solid #dbe4ed;
+  border-radius: 9px;
+  padding: 18px;
+}
+.card span {
+  display: block;
+  color: #52677d;
+  font-size: 14px;
+}
+.card strong {
+  display: block;
+  font-size: 30px;
+  margin-top: 12px;
+}
+.panel { margin-bottom: 18px; overflow-x: auto; }
+h2 { margin: 0 0 14px; font-size: 20px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th, td {
+  text-align: left;
+  padding: 12px 9px;
+  border-bottom: 1px solid #e4ebf2;
+  vertical-align: top;
+}
+th { background: #f4f8fc; }
+.note {
+  color: #52677d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (max-width: 800px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div>
+    <h1>AI Disaster Evacuation &amp; Shelter Allocation</h1>
+    <p>Educational simulation · Current evacuation plan</p>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <button id="refresh" type="button">Refresh state</button>
+    <strong id="version">State version: —</strong>
+  </div>
+
+  <p id="status" role="status" aria-live="polite">
+    Loading current simulation...
+  </p>
+
+  <section class="cards" aria-label="People counts">
+    <div class="card">
+      <span>Total people</span>
+      <strong id="total">—</strong>
+    </div>
+    <div class="card">
+      <span>Confirmed arrivals</span>
+      <strong id="confirmed">—</strong>
+    </div>
+    <div class="card">
+      <span>Waiting people</span>
+      <strong id="waiting">—</strong>
+    </div>
+    <div class="card">
+      <span>Planned evacuation</span>
+      <strong id="planned_waiting">—</strong>
+    </div>
+    <div class="card">
+      <span>Unallocated people</span>
+      <strong id="unallocated_waiting">—</strong>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Shelter capacity</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Shelter</th>
+          <th>Total capacity</th>
+          <th>Confirmed</th>
+          <th>Free now</th>
+          <th>Planned</th>
+          <th>Free after plan</th>
+        </tr>
+      </thead>
+      <tbody id="shelters-body"></tbody>
+    </table>
+    <p class="note">
+      Free now excludes confirmed arrivals.
+      Free after plan also excludes pending allocations.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Waiting groups and current plan</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Group</th>
+          <th>People</th>
+          <th>Shelter</th>
+          <th>Route</th>
+          <th>Cost</th>
+          <th>Reason</th>
+        </tr>
+      </thead>
+      <tbody id="allocations-body"></tbody>
+    </table>
+    <p class="note">
+      Groups stay together.
+      Route cost = distance + 2 × simulated road risk.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Blocked roads</h2>
+    <p id="blocked-roads">—</p>
+  </section>
+
+  <p class="note">
+    Waiting = planned + unallocated.
+    Confirmed arrivals are counted separately.
+    This system uses simulated data.
+  </p>
+<section class="panel">
+  <h2>Update road status</h2>
+
+  <form id="road-form" class="toolbar">
+    <label>From
+      <input id="road-from" value="C"
+             maxlength="20" required
+             style="width:80px;padding:10px;">
+    </label>
+
+    <label>To
+      <input id="road-to" value="S2"
+             maxlength="20" required
+             style="width:80px;padding:10px;">
+    </label>
+
+    <label>Status
+      <select id="road-choice" style="padding:10px;">
+        <option value="blocked">Blocked</option>
+        <option value="open">Open</option>
+      </select>
+    </label>
+
+    <button id="road-submit" type="submit">
+      Update road
+    </button>
+  </form>
+
+  <p id="road-status" role="status" aria-live="polite">
+    Choose a road and update its status.
+  </p>
+</section>
+
+<script>
+document.getElementById("road-form")
+  .addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("road-submit");
+    const message = document.getElementById("road-status");
+
+    if (button.disabled) return;
+
+    // Displayed state ka version bhejo.
+    const versionText =
+      document.getElementById("version").textContent;
+
+    const match = versionText.match(/(\d+)$/);
+
+    if (!match) {
+      message.textContent = "Refresh state before updating.";
+      return;
+    }
+
+    const payload = {
+      start: document.getElementById("road-from").value.trim(),
+      end: document.getElementById("road-to").value.trim(),
+      blocked:
+        document.getElementById("road-choice").value === "blocked",
+      expected_version: Number(match[1])
+    };
+
+    button.disabled = true;
+    message.textContent = "Updating road...";
+
+    try {
+      const response = await fetch("/api/roads", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        const detail = typeof result.detail === "string"
+          ? result.detail
+          : JSON.stringify(result.detail);
+
+        throw new Error(detail || "Road update failed.");
+      }
+
+      await loadState();
+
+      message.textContent =
+        "Road updated. State version: " + result.version;
+    } catch (error) {
+      message.textContent = "Update failed: " + error.message;
+      await loadState();
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>  
+<section class="panel">
+  <h2>Confirm simulated arrival</h2>
+
+  <form id="arrival-form" class="toolbar">
+    <label>Group ID
+      <input id="arrival-group" value="G1"
+             maxlength="20" required
+             style="width:90px;padding:10px;">
+    </label>
+
+    <button id="arrival-submit" type="submit">
+      Confirm arrival
+    </button>
+  </form>
+
+  <p id="arrival-status" role="status" aria-live="polite">
+    Confirm only when the group has arrived in this simulation.
+  </p>
+</section>
+
+<script>
+document.getElementById("arrival-form")
+  .addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("arrival-submit");
+    const message = document.getElementById("arrival-status");
+
+    if (button.disabled) return;
+
+    const versionText =
+      document.getElementById("version").textContent;
+
+    const match = versionText.match(/(\d+)$/);
+
+    if (!match) {
+      message.textContent = "Refresh state before confirming.";
+      return;
+    }
+
+    const payload = {
+      group_id:
+        document.getElementById("arrival-group").value.trim(),
+      expected_version: Number(match[1])
+    };
+
+    button.disabled = true;
+    message.textContent = "Confirming arrival...";
+
+    try {
+      const response = await fetch("/api/arrivals", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        const detail = typeof result.detail === "string"
+          ? result.detail
+          : JSON.stringify(result.detail);
+
+        throw new Error(
+          detail || "Arrival could not be confirmed."
+        );
+      }
+
+      await loadState();
+
+      message.textContent =
+        "Arrival confirmed. State version: " + result.version;
+    } catch (error) {
+      message.textContent =
+        "Confirmation failed: " + error.message;
+
+      await loadState();
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+<section class="panel">
+  <h2>Ask the assistant</h2>
+
+  <form id="qa-form">
+    <label>Answer source
+      <select id="qa-mode"
+              style="padding:10px;margin-left:8px;">
+        <option value="live">Current simulation</option>
+        <option value="documents">Disaster documents</option>
+      </select>
+    </label>
+
+    <p>
+      <label for="qa-question">Question</label>
+    </p>
+
+    <textarea id="qa-question" rows="3"
+              maxlength="500" required
+              style="width:100%;padding:12px;font:inherit;">capacity S1</textarea>
+
+    <p>
+      <button id="qa-submit" type="submit">
+        Ask assistant
+      </button>
+    </p>
+  </form>
+
+  <p id="qa-status" role="status" aria-live="polite">
+    Enter a question.
+  </p>
+
+  <div id="qa-answer"
+       style="white-space:pre-wrap;line-height:1.6;"></div>
+
+  <ul id="qa-sources"></ul>
+
+  <p class="note">
+    Current simulation: capacity S1, population,
+    route G2, blocked roads.
+    Disaster documents: ask guide-related questions in English.
+  </p>
+</section>
+
+<script>
+document.getElementById("qa-form")
+  .addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("qa-submit");
+    const status = document.getElementById("qa-status");
+    const answer = document.getElementById("qa-answer");
+    const sources = document.getElementById("qa-sources");
+
+    if (button.disabled) return;
+
+    const question =
+      document.getElementById("qa-question").value.trim();
+
+    const mode =
+      document.getElementById("qa-mode").value;
+
+    if (!question) {
+      status.textContent = "Enter a question first.";
+      return;
+    }
+
+    button.disabled = true;
+    answer.textContent = "";
+    sources.replaceChildren();
+
+    status.textContent = mode === "live"
+      ? "Reading current simulation..."
+      : "Finding a source-based answer...";
+
+    try {
+      const response = await fetch("/api/ask", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ question, mode })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        const detail = typeof result.detail === "string"
+          ? result.detail
+          : JSON.stringify(result.detail);
+
+        throw new Error(
+          detail || "Question could not be processed."
+        );
+      }
+
+      answer.textContent =
+        result.answer || "No answer returned.";
+
+      status.textContent = result.status === "answered"
+        ? "Answer received. Check the source below."
+        : "No supported answer for the selected mode.";
+
+      for (const source of result.sources || []) {
+        const item = document.createElement("li");
+
+        if (source.type === "application_state") {
+          item.textContent =
+            "Application state — version " + source.version;
+        } else {
+          item.textContent =
+            (source.title || "Document")
+            + (source.page ? " — page " + source.page : "")
+            + (source.region ? " — " + source.region : "")
+            + " ";
+
+          if (source.url) {
+            try {
+              const url = new URL(source.url);
+
+              if (
+                url.protocol === "https:"
+                || url.protocol === "http:"
+              ) {
+                if (source.page) {
+                  url.hash = "page=" + source.page;
+                }
+
+                const link = document.createElement("a");
+                link.href = url.href;
+                link.textContent = "Open source";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                item.appendChild(link);
+              }
+            } catch {
+              // Invalid URL ko clickable link nahi banate.
+            }
+          }
+        }
+
+        sources.appendChild(item);
+      }
+    } catch (error) {
+      status.textContent =
+        "Request failed: " + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+<section class="panel">
+  <h2>Simulated evacuation map</h2>
+
+  <label>Show route
+    <select id="map-group"
+            style="padding:10px;margin-left:8px;">
+      <option value="all">All waiting groups</option>
+    </select>
+  </label>
+
+  <p id="map-status" role="status">Loading map...</p>
+
+  <svg id="map-svg" viewBox="0 0 640 340"
+       role="img"
+       aria-label="Simulated areas, shelters and evacuation roads"
+       style="width:100%;max-width:800px;background:#f8fafc;border:1px solid #dbe4ed;"></svg>
+
+  <p class="note">
+    Blue nodes: areas · Teal nodes: shelters · Grey: open roads ·
+    Red dashed: blocked roads · Green: planned routes.
+  </p>
+
+  <p id="map-route" class="note"></p>
+</section>
+
+<script>
+let mapData = null;
+let mapRequest = 0;
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svgItem(tag, attributes, text) {
+  const item = document.createElementNS(SVG_NS, tag);
+
+  for (const [key, value] of Object.entries(attributes)) {
+    item.setAttribute(key, value);
+  }
+
+  if (text !== undefined) item.textContent = text;
+
+  return item;
+}
+
+function edgeKey(a, b) {
+  return [a, b].sort().join("::");
+}
+
+function drawMap() {
+  if (!mapData) return;
+
+  const svg = document.getElementById("map-svg");
+  const selected =
+    document.getElementById("map-group").value;
+
+  svg.replaceChildren();
+
+  const points = Object.values(mapData.positions);
+  const xs = points.map(p => p[0]);
+  const ys = points.map(p => p[1]);
+
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const minY = Math.min(...ys);
+  const maxY = Math.max(...ys);
+
+  function point(id) {
+    const [x, y] = mapData.positions[id];
+
+    return [
+      70 + (x - minX) / Math.max(1, maxX - minX) * 480,
+      260 - (y - minY) / Math.max(1, maxY - minY) * 180
+    ];
+  }
+
+  const allocations = mapData.allocations.filter(
+    item => selected === "all" || item.group === selected
+  );
+
+  const highlighted = new Set();
+
+  for (const item of allocations) {
+    if (!item.path) continue;
+
+    for (let i = 1; i < item.path.length; i++) {
+      highlighted.add(
+        edgeKey(item.path[i - 1], item.path[i])
+      );
+    }
+  }
+
+  for (const road of mapData.roads) {
+    const [x1, y1] = point(road.from);
+    const [x2, y2] = point(road.to);
+
+    const color = road.blocked
+      ? "#dc2626"
+      : highlighted.has(edgeKey(road.from, road.to))
+        ? "#15803d"
+        : "#94a3b8";
+
+    const line = svgItem("line", {
+      x1, y1, x2, y2,
+      stroke: color,
+      "stroke-width": color === "#15803d" ? 5 : 3,
+      "stroke-dasharray": road.blocked ? "8 6" : "none"
+    });
+
+    line.appendChild(
+      svgItem(
+        "title",
+        {},
+        road.from + " ↔ " + road.to
+        + " | distance=" + road.distance + " km"
+        + " | risk=" + road.risk
+        + " | blocked=" + road.blocked
+      )
+    );
+
+    svg.appendChild(line);
+
+    svg.appendChild(
+      svgItem(
+        "text",
+        {
+          x: (x1 + x2) / 2,
+          y: (y1 + y2) / 2 - 10,
+          "text-anchor": "middle",
+          "font-size": 13,
+          fill: "#52677d"
+        },
+        road.distance + " km"
+      )
+    );
+  }
+
+  for (const id of Object.keys(mapData.positions)) {
+    const [x, y] = point(id);
+
+    svg.appendChild(
+      svgItem("circle", {
+        cx: x,
+        cy: y,
+        r: 22,
+        fill: id.startsWith("S") ? "#0f766e" : "#1d4ed8"
+      })
+    );
+
+    svg.appendChild(
+      svgItem(
+        "text",
+        {
+          x,
+          y: y + 6,
+          "text-anchor": "middle",
+          "font-size": 16,
+          fill: "white"
+        },
+        id
+      )
+    );
+  }
+
+  const note = document.getElementById("map-route");
+
+  if (selected === "all") {
+    note.textContent =
+      "Green lines show planned routes for waiting groups.";
+  } else {
+    const item = allocations[0];
+
+    note.textContent = !item
+      ? "No pending route for this group."
+      : item.path
+        ? item.group + ": " + item.path.join(" → ")
+          + " | cost=" + Number(item.cost).toFixed(2)
+        : item.group + ": UNALLOCATED. " + item.reason;
+  }
+}
+
+async function refreshMap(expectedVersion) {
+  const request = ++mapRequest;
+  const status = document.getElementById("map-status");
+
+  try {
+    const response = await fetch(
+      "/api/map",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("API returned " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (request !== mapRequest) return;
+
+    if (data.version !== expectedVersion) {
+      throw new Error("State changed. Click Refresh state.");
+    }
+
+    mapData = data;
+
+    const select = document.getElementById("map-group");
+    const previous = select.value;
+
+    select.replaceChildren();
+
+    const choices = [
+      ["all", "All waiting groups"],
+      ...data.allocations.map(item => [
+        item.group,
+        item.group
+      ])
+    ];
+
+    for (const [value, label] of choices) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      select.appendChild(option);
+    }
+
+    select.value = choices.some(
+      item => item[0] === previous
+    ) ? previous : "all";
+
+    drawMap();
+
+    status.textContent =
+      "Map state version: " + data.version;
+  } catch (error) {
+    if (request !== mapRequest) return;
+
+    mapData = null;
+
+    document.getElementById("map-svg")
+      .replaceChildren();
+
+    document.getElementById("map-route").textContent = "";
+
+    status.textContent =
+      "Map unavailable: " + error.message;
+  }
+}
+
+document.getElementById("map-group")
+  .addEventListener("change", drawMap);
+</script>
+</main>
+
+<script>
+// API data ko text ke taur par render karo.
+function fillTable(id, rows) {
+  const body = document.getElementById(id);
+  body.replaceChildren();
+
+  for (const values of rows) {
+    const row = document.createElement("tr");
+
+    for (const value of values) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    }
+
+    body.appendChild(row);
+  }
+}
+
+// Browser isi local API se current state leta hai.
+async function loadState() {
+  const button = document.getElementById("refresh");
+  const status = document.getElementById("status");
+
+  button.disabled = true;
+  status.textContent = "Loading current simulation...";
+
+  try {
+    const response = await fetch(
+      "/api/state",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("API returned " + response.status);
+    }
+
+    const data = await response.json();
+
+    for (const key of [
+      "total",
+      "confirmed",
+      "waiting",
+      "planned_waiting",
+      "unallocated_waiting"
+    ]) {
+      document.getElementById(key).textContent =
+        data.population[key];
+    }
+
+    document.getElementById("version").textContent =
+      "State version: " + data.version;
+
+    fillTable(
+      "shelters-body",
+      data.shelters.map(s => [
+        s.id,
+        s.capacity,
+        s.confirmed_people,
+        s.physically_free,
+        s.planned_waiting_people,
+        s.unreserved_after_plan
+      ])
+    );
+
+    fillTable(
+      "allocations-body",
+      data.allocations.map(a => [
+        a.group,
+        a.people,
+        a.shelter === null ? "UNALLOCATED" : a.shelter,
+        a.path ? a.path.join(" → ") : "—",
+        a.cost === null ? "—" : Number(a.cost).toFixed(2),
+        a.reason || "—"
+      ])
+    );
+
+    document.getElementById("blocked-roads").textContent =
+      data.blocked_roads
+        .map(r => r.from + " ↔ " + r.to)
+        .join(", ") || "None";
+
+        status.textContent = "Current simulation state loaded.";
+    await refreshMap(data.version);
+  } catch (error) {
+    status.textContent =
+      "Refresh failed. Displayed values may be outdated. "
+      + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document.getElementById("refresh")
+  .addEventListener("click", loadState);
+
+loadState();
+</script>
+</body>
+</html>
+

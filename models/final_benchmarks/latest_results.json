@@ -1,0 +1,1612 @@
+{
+  "source": "Controlled synthetic toy-map experiment",
+  "created_at_utc": "2026-12-06T16:09:04.738319+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26100-SP0"
+  },
+  "method": {
+    "warmup_calls": 1,
+    "timed_repeats": 5,
+    "GA_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "timing_note": "Elapsed milliseconds per complete function call, including graph construction; hardware-dependent, not a scalability claim.",
+    "allocation_objective": "Lexicographic Critical, High, Normal people served; then lower person-weighted route cost.",
+    "scope": "Four route maps, three allocation scenarios, two even planner depths; limited controlled checks, not a general proof."
+  },
+  "source_hashes": {
+    "data.py": "d1af94e7307ea93c619ac04e53bc3341692925ff33aea37ca233deec59f4356d",
+    "map_data.py": "281d1eaac44655aad341903a2972705214502fc182f1449249d0551d9077832c",
+    "routing.py": "493965c3c79e083e5f2e7295cac27275da88c9747b671d92a7ddbf7c3788bdb5",
+    "ucs_routing.py": "034cbfc64c578c2a8bf2b23e91905a8ec18ec6a2667f55a6eaa21208560a2b28",
+    "astar_routing.py": "7b7643f45c704ace8b8b1ff4116faef1fca9cd014f210c4dd6b6ae3da2b8a648",
+    "greedy_routing.py": "e127f9464ade2fda8b9776ccfa99cf3fd5d5f9010c978d2c5311046317d495b7",
+    "search_experiments.py": "ca689421536341ec564783bd1d6cef750bf37f606cfff6288dbea78711349da1",
+    "allocation.py": "9fa5b4c49606c864986ad5999fed73c303356c625eddf5dece9fa5aa17f4b60a",
+    "branch_bound.py": "cb18280cf27ad63210e3a4c48fcd5bfc30e2ba3ef5789cc5b69f0505e37f200f",
+    "hill_climbing.py": "5077c5a8e99ca1ee3a05288b3f77ebe1fe3f463cc5b94fd71d0acfa5051f75b9",
+    "genetic_allocation.py": "dcd0f94fd7d329039fa74ac3cd4f5c3ad6fb0eecec4bd15b1ae0b29256a4bbb3",
+    "scenario_engine.py": "01c6caa6c158d730363449cb2819b34b45a4b99504f65a8a0b064c8858b871f4",
+    "minimax_planner.py": "f2879a21d353192a7e67c9a657484e573af2a0f55bdbbc3ea0a152e7e0f90f47",
+    "alpha_beta_planner.py": "24e089c253334eda88f61f34a391482506a3aee0a05418c2da33a5303282f173",
+    "validation.py": "6017c354a9a0c64358a57c5c56013f20bbc91cc2df903f6787d6a426b2acfe31",
+    "final_benchmarks.py": "ae02a7c8b577d2ce784273d79e83a15460706c85314580dacc9824358a37417c"
+  },
+  "routing": [
+    {
+      "case": "normal",
+      "algorithm": "BFS",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 6.800000000000001,
+      "exhaustive_min_cost": 6.8,
+      "median_ms": 0.003767,
+      "min_ms": 0.003684,
+      "max_ms": 0.003839,
+      "samples_ms": [
+        0.003745,
+        0.003768,
+        0.003767,
+        0.003839,
+        0.003684
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "normal",
+      "algorithm": "DFS",
+      "path": [
+        "A",
+        "S1",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 12.4,
+      "exhaustive_min_cost": 6.8,
+      "median_ms": 0.004546,
+      "min_ms": 0.004486,
+      "max_ms": 0.00461,
+      "samples_ms": [
+        0.004546,
+        0.004553,
+        0.00461,
+        0.00453,
+        0.004486
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "normal",
+      "algorithm": "UCS",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 6.800000000000001,
+      "exhaustive_min_cost": 6.8,
+      "median_ms": 0.005541,
+      "min_ms": 0.005459,
+      "max_ms": 0.005594,
+      "samples_ms": [
+        0.005541,
+        0.005557,
+        0.005479,
+        0.005594,
+        0.005459
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "normal",
+      "algorithm": "A_star",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 6.800000000000001,
+      "exhaustive_min_cost": 6.8,
+      "median_ms": 0.008228,
+      "min_ms": 0.008154,
+      "max_ms": 0.009121,
+      "samples_ms": [
+        0.008228,
+        0.009121,
+        0.008677,
+        0.008192,
+        0.008154
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "normal",
+      "algorithm": "Greedy",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 6.800000000000001,
+      "exhaustive_min_cost": 6.8,
+      "median_ms": 0.005532,
+      "min_ms": 0.005507,
+      "max_ms": 0.005626,
+      "samples_ms": [
+        0.005626,
+        0.005574,
+        0.005507,
+        0.005527,
+        0.005532
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "normal",
+      "algorithm": "Beam_1",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 6.800000000000001,
+      "exhaustive_min_cost": 6.8,
+      "median_ms": 0.007483,
+      "min_ms": 0.007418,
+      "max_ms": 0.008454,
+      "samples_ms": [
+        0.007435,
+        0.007418,
+        0.007483,
+        0.007897,
+        0.008454
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "normal",
+      "algorithm": "Beam_2",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 6.800000000000001,
+      "exhaustive_min_cost": 6.8,
+      "median_ms": 0.007936,
+      "min_ms": 0.007894,
+      "max_ms": 0.00883,
+      "samples_ms": [
+        0.007894,
+        0.00883,
+        0.007953,
+        0.007898,
+        0.007936
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "expensive_A_B",
+      "algorithm": "BFS",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 14.8,
+      "exhaustive_min_cost": 12.399999999999999,
+      "median_ms": 0.003435,
+      "min_ms": 0.003384,
+      "max_ms": 0.003745,
+      "samples_ms": [
+        0.003435,
+        0.003384,
+        0.003745,
+        0.003404,
+        0.003452
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "expensive_A_B",
+      "algorithm": "DFS",
+      "path": [
+        "A",
+        "S1",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 12.4,
+      "exhaustive_min_cost": 12.399999999999999,
+      "median_ms": 0.004197,
+      "min_ms": 0.004147,
+      "max_ms": 0.004239,
+      "samples_ms": [
+        0.004239,
+        0.004154,
+        0.004197,
+        0.004147,
+        0.004201
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "expensive_A_B",
+      "algorithm": "UCS",
+      "path": [
+        "A",
+        "S1",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 12.4,
+      "exhaustive_min_cost": 12.399999999999999,
+      "median_ms": 0.005917,
+      "min_ms": 0.00588,
+      "max_ms": 0.005937,
+      "samples_ms": [
+        0.005937,
+        0.005915,
+        0.005921,
+        0.005917,
+        0.00588
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "expensive_A_B",
+      "algorithm": "A_star",
+      "path": [
+        "A",
+        "S1",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 12.4,
+      "exhaustive_min_cost": 12.399999999999999,
+      "median_ms": 0.0091,
+      "min_ms": 0.009045,
+      "max_ms": 0.009607,
+      "samples_ms": [
+        0.009133,
+        0.009045,
+        0.009074,
+        0.0091,
+        0.009607
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "expensive_A_B",
+      "algorithm": "Greedy",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 14.8,
+      "exhaustive_min_cost": 12.399999999999999,
+      "median_ms": 0.005556,
+      "min_ms": 0.005435,
+      "max_ms": 0.006715,
+      "samples_ms": [
+        0.005556,
+        0.005435,
+        0.005499,
+        0.005687,
+        0.006715
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "expensive_A_B",
+      "algorithm": "Beam_1",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 14.8,
+      "exhaustive_min_cost": 12.399999999999999,
+      "median_ms": 0.007369,
+      "min_ms": 0.007351,
+      "max_ms": 0.00909,
+      "samples_ms": [
+        0.00909,
+        0.008149,
+        0.007369,
+        0.007365,
+        0.007351
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "expensive_A_B",
+      "algorithm": "Beam_2",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "S2"
+      ],
+      "cost": 14.8,
+      "exhaustive_min_cost": 12.399999999999999,
+      "median_ms": 0.007813,
+      "min_ms": 0.007729,
+      "max_ms": 0.00785,
+      "samples_ms": [
+        0.00782,
+        0.00785,
+        0.007773,
+        0.007729,
+        0.007813
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "BFS",
+      "path": null,
+      "cost": null,
+      "exhaustive_min_cost": null,
+      "median_ms": 0.003176,
+      "min_ms": 0.003128,
+      "max_ms": 0.003177,
+      "samples_ms": [
+        0.003176,
+        0.003176,
+        0.003128,
+        0.003177,
+        0.003175
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "DFS",
+      "path": null,
+      "cost": null,
+      "exhaustive_min_cost": null,
+      "median_ms": 0.003819,
+      "min_ms": 0.003777,
+      "max_ms": 0.003883,
+      "samples_ms": [
+        0.003819,
+        0.00384,
+        0.003777,
+        0.003779,
+        0.003883
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "UCS",
+      "path": null,
+      "cost": null,
+      "exhaustive_min_cost": null,
+      "median_ms": 0.005698,
+      "min_ms": 0.004978,
+      "max_ms": 0.00933,
+      "samples_ms": [
+        0.004978,
+        0.006202,
+        0.005698,
+        0.005586,
+        0.00933
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "A_star",
+      "path": null,
+      "cost": null,
+      "exhaustive_min_cost": null,
+      "median_ms": 0.008636,
+      "min_ms": 0.007783,
+      "max_ms": 0.013748,
+      "samples_ms": [
+        0.013748,
+        0.009214,
+        0.008636,
+        0.007783,
+        0.007845
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "Greedy",
+      "path": null,
+      "cost": null,
+      "exhaustive_min_cost": null,
+      "median_ms": 0.005136,
+      "min_ms": 0.005071,
+      "max_ms": 0.005177,
+      "samples_ms": [
+        0.005136,
+        0.005169,
+        0.005088,
+        0.005177,
+        0.005071
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "Beam_1",
+      "path": null,
+      "cost": null,
+      "exhaustive_min_cost": null,
+      "median_ms": 0.006559,
+      "min_ms": 0.006451,
+      "max_ms": 0.006617,
+      "samples_ms": [
+        0.006559,
+        0.006566,
+        0.006451,
+        0.00651,
+        0.006617
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "Beam_2",
+      "path": null,
+      "cost": null,
+      "exhaustive_min_cost": null,
+      "median_ms": 0.007658,
+      "min_ms": 0.007602,
+      "max_ms": 0.008146,
+      "samples_ms": [
+        0.007602,
+        0.007613,
+        0.007664,
+        0.008146,
+        0.007658
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "beam_trap",
+      "algorithm": "BFS",
+      "path": [
+        "A",
+        "S1",
+        "C",
+        "S2"
+      ],
+      "cost": 10.8,
+      "exhaustive_min_cost": 10.8,
+      "median_ms": 0.003413,
+      "min_ms": 0.003405,
+      "max_ms": 0.00346,
+      "samples_ms": [
+        0.003433,
+        0.003413,
+        0.00346,
+        0.00341,
+        0.003405
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "beam_trap",
+      "algorithm": "DFS",
+      "path": [
+        "A",
+        "S1",
+        "C",
+        "S2"
+      ],
+      "cost": 10.8,
+      "exhaustive_min_cost": 10.8,
+      "median_ms": 0.003711,
+      "min_ms": 0.00363,
+      "max_ms": 0.004132,
+      "samples_ms": [
+        0.003711,
+        0.00363,
+        0.003657,
+        0.004132,
+        0.004083
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "beam_trap",
+      "algorithm": "UCS",
+      "path": [
+        "A",
+        "S1",
+        "C",
+        "S2"
+      ],
+      "cost": 10.8,
+      "exhaustive_min_cost": 10.8,
+      "median_ms": 0.00509,
+      "min_ms": 0.005041,
+      "max_ms": 0.005131,
+      "samples_ms": [
+        0.005131,
+        0.005041,
+        0.0051,
+        0.005085,
+        0.00509
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "beam_trap",
+      "algorithm": "A_star",
+      "path": [
+        "A",
+        "S1",
+        "C",
+        "S2"
+      ],
+      "cost": 10.8,
+      "exhaustive_min_cost": 10.8,
+      "median_ms": 0.00846,
+      "min_ms": 0.008373,
+      "max_ms": 0.00849,
+      "samples_ms": [
+        0.00849,
+        0.00848,
+        0.008447,
+        0.008373,
+        0.00846
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "beam_trap",
+      "algorithm": "Greedy",
+      "path": [
+        "A",
+        "S1",
+        "C",
+        "S2"
+      ],
+      "cost": 10.8,
+      "exhaustive_min_cost": 10.8,
+      "median_ms": 0.005146,
+      "min_ms": 0.005093,
+      "max_ms": 0.005216,
+      "samples_ms": [
+        0.005216,
+        0.005165,
+        0.005145,
+        0.005093,
+        0.005146
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "beam_trap",
+      "algorithm": "Beam_1",
+      "path": null,
+      "cost": null,
+      "exhaustive_min_cost": 10.8,
+      "median_ms": 0.005168,
+      "min_ms": 0.005069,
+      "max_ms": 0.006084,
+      "samples_ms": [
+        0.005168,
+        0.005136,
+        0.005069,
+        0.006084,
+        0.005173
+      ],
+      "batch_size": 100
+    },
+    {
+      "case": "beam_trap",
+      "algorithm": "Beam_2",
+      "path": [
+        "A",
+        "S1",
+        "C",
+        "S2"
+      ],
+      "cost": 10.8,
+      "exhaustive_min_cost": 10.8,
+      "median_ms": 0.007732,
+      "min_ms": 0.007681,
+      "max_ms": 0.008201,
+      "samples_ms": [
+        0.007681,
+        0.008164,
+        0.007732,
+        0.007728,
+        0.008201
+      ],
+      "batch_size": 100
+    }
+  ],
+  "allocation": [
+    {
+      "case": "normal",
+      "algorithm": "Baseline",
+      "seed": null,
+      "allocated": 35,
+      "unallocated": 10,
+      "score": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "matches_optimum": true,
+      "stats": {},
+      "median_ms": 0.0747,
+      "min_ms": 0.0539,
+      "max_ms": 0.0821,
+      "samples_ms": [
+        0.0821,
+        0.0539,
+        0.0789,
+        0.07,
+        0.0747
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "normal",
+      "algorithm": "B_and_B",
+      "seed": null,
+      "allocated": 35,
+      "unallocated": 10,
+      "score": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "nodes": 6,
+        "pruned": 2
+      },
+      "median_ms": 0.1145,
+      "min_ms": 0.0957,
+      "max_ms": 0.1602,
+      "samples_ms": [
+        0.1446,
+        0.0983,
+        0.0957,
+        0.1602,
+        0.1145
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "normal",
+      "algorithm": "Hill_climbing",
+      "seed": null,
+      "allocated": 35,
+      "unallocated": 10,
+      "score": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "neighbours": 6,
+        "accepted_moves": 0
+      },
+      "median_ms": 0.137,
+      "min_ms": 0.1327,
+      "max_ms": 0.182,
+      "samples_ms": [
+        0.182,
+        0.1562,
+        0.137,
+        0.1343,
+        0.1327
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "normal",
+      "algorithm": "GA",
+      "seed": 1,
+      "allocated": 35,
+      "unallocated": 10,
+      "score": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 1,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 59.02,
+      "min_ms": 54.5052,
+      "max_ms": 74.8566,
+      "samples_ms": [
+        54.5052,
+        69.0414,
+        55.5826,
+        59.02,
+        74.8566
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "normal",
+      "algorithm": "GA",
+      "seed": 2,
+      "allocated": 35,
+      "unallocated": 10,
+      "score": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 2,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 104.846,
+      "min_ms": 77.5153,
+      "max_ms": 184.7232,
+      "samples_ms": [
+        77.5153,
+        184.7232,
+        134.1152,
+        104.846,
+        90.0125
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "normal",
+      "algorithm": "GA",
+      "seed": 3,
+      "allocated": 35,
+      "unallocated": 10,
+      "score": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 3,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 52.4299,
+      "min_ms": 49.2092,
+      "max_ms": 54.1038,
+      "samples_ms": [
+        53.4156,
+        49.2092,
+        50.0239,
+        52.4299,
+        54.1038
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "normal",
+      "algorithm": "GA",
+      "seed": 4,
+      "allocated": 35,
+      "unallocated": 10,
+      "score": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 4,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 54.7022,
+      "min_ms": 51.1956,
+      "max_ms": 65.104,
+      "samples_ms": [
+        51.6965,
+        51.1956,
+        54.7022,
+        65.104,
+        59.184
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "normal",
+      "algorithm": "GA",
+      "seed": 5,
+      "allocated": 35,
+      "unallocated": 10,
+      "score": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 5,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 52.7343,
+      "min_ms": 48.7171,
+      "max_ms": 55.7857,
+      "samples_ms": [
+        52.7343,
+        54.1157,
+        48.7171,
+        55.7857,
+        48.8445
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_capacity_20",
+      "algorithm": "Baseline",
+      "seed": null,
+      "allocated": 35,
+      "unallocated": 10,
+      "score": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "matches_optimum": false,
+      "stats": {},
+      "median_ms": 0.0548,
+      "min_ms": 0.0544,
+      "max_ms": 0.0582,
+      "samples_ms": [
+        0.0582,
+        0.0558,
+        0.0548,
+        0.0544,
+        0.0545
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_capacity_20",
+      "algorithm": "B_and_B",
+      "seed": null,
+      "allocated": 45,
+      "unallocated": 0,
+      "score": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "nodes": 11,
+        "pruned": 4
+      },
+      "median_ms": 0.1326,
+      "min_ms": 0.1289,
+      "max_ms": 0.148,
+      "samples_ms": [
+        0.1326,
+        0.1327,
+        0.1322,
+        0.1289,
+        0.148
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_capacity_20",
+      "algorithm": "Hill_climbing",
+      "seed": null,
+      "allocated": 35,
+      "unallocated": 10,
+      "score": [
+        20,
+        15,
+        0,
+        -154.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "matches_optimum": false,
+      "stats": {
+        "neighbours": 6,
+        "accepted_moves": 0
+      },
+      "median_ms": 0.1478,
+      "min_ms": 0.1467,
+      "max_ms": 0.1541,
+      "samples_ms": [
+        0.1541,
+        0.1517,
+        0.1478,
+        0.1467,
+        0.1473
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_capacity_20",
+      "algorithm": "GA",
+      "seed": 1,
+      "allocated": 45,
+      "unallocated": 0,
+      "score": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 1,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 55.7109,
+      "min_ms": 52.6038,
+      "max_ms": 68.2113,
+      "samples_ms": [
+        55.7109,
+        68.2113,
+        52.6038,
+        58.0322,
+        55.3311
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_capacity_20",
+      "algorithm": "GA",
+      "seed": 2,
+      "allocated": 45,
+      "unallocated": 0,
+      "score": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 2,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 55.0865,
+      "min_ms": 54.0186,
+      "max_ms": 69.5546,
+      "samples_ms": [
+        69.5546,
+        66.4788,
+        54.0186,
+        55.0865,
+        54.6453
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_capacity_20",
+      "algorithm": "GA",
+      "seed": 3,
+      "allocated": 45,
+      "unallocated": 0,
+      "score": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 3,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 53.3974,
+      "min_ms": 50.5473,
+      "max_ms": 57.1137,
+      "samples_ms": [
+        57.0273,
+        57.1137,
+        53.1241,
+        50.5473,
+        53.3974
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_capacity_20",
+      "algorithm": "GA",
+      "seed": 4,
+      "allocated": 45,
+      "unallocated": 0,
+      "score": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 4,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 51.8267,
+      "min_ms": 50.3711,
+      "max_ms": 53.5645,
+      "samples_ms": [
+        51.8267,
+        50.5202,
+        53.5645,
+        52.3109,
+        50.3711
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_capacity_20",
+      "algorithm": "GA",
+      "seed": 5,
+      "allocated": 45,
+      "unallocated": 0,
+      "score": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        15,
+        10,
+        -248.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 5,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 51.8072,
+      "min_ms": 49.9761,
+      "max_ms": 61.5153,
+      "samples_ms": [
+        52.7419,
+        61.5153,
+        49.9761,
+        51.8072,
+        50.7692
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "Baseline",
+      "seed": null,
+      "allocated": 20,
+      "unallocated": 25,
+      "score": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "matches_optimum": true,
+      "stats": {},
+      "median_ms": 0.0538,
+      "min_ms": 0.0521,
+      "max_ms": 0.0557,
+      "samples_ms": [
+        0.0557,
+        0.0545,
+        0.0538,
+        0.0529,
+        0.0521
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "B_and_B",
+      "seed": null,
+      "allocated": 20,
+      "unallocated": 25,
+      "score": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "nodes": 5,
+        "pruned": 1
+      },
+      "median_ms": 0.1014,
+      "min_ms": 0.0959,
+      "max_ms": 0.18,
+      "samples_ms": [
+        0.0996,
+        0.1041,
+        0.0959,
+        0.18,
+        0.1014
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "Hill_climbing",
+      "seed": null,
+      "allocated": 20,
+      "unallocated": 25,
+      "score": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "neighbours": 6,
+        "accepted_moves": 0
+      },
+      "median_ms": 0.1617,
+      "min_ms": 0.1415,
+      "max_ms": 0.192,
+      "samples_ms": [
+        0.1429,
+        0.1642,
+        0.1617,
+        0.192,
+        0.1415
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "GA",
+      "seed": 1,
+      "allocated": 20,
+      "unallocated": 25,
+      "score": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 1,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 40.5534,
+      "min_ms": 40.1069,
+      "max_ms": 44.4194,
+      "samples_ms": [
+        44.4194,
+        41.906,
+        40.5534,
+        40.1069,
+        40.5001
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "GA",
+      "seed": 2,
+      "allocated": 20,
+      "unallocated": 25,
+      "score": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 2,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 40.0245,
+      "min_ms": 39.8491,
+      "max_ms": 40.8706,
+      "samples_ms": [
+        40.0245,
+        39.8491,
+        39.9425,
+        40.0521,
+        40.8706
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "GA",
+      "seed": 3,
+      "allocated": 20,
+      "unallocated": 25,
+      "score": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 3,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 42.6644,
+      "min_ms": 41.9233,
+      "max_ms": 78.3604,
+      "samples_ms": [
+        78.3604,
+        42.7909,
+        42.6644,
+        42.0408,
+        41.9233
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "GA",
+      "seed": 4,
+      "allocated": 20,
+      "unallocated": 25,
+      "score": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 4,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 40.0997,
+      "min_ms": 39.7641,
+      "max_ms": 40.7972,
+      "samples_ms": [
+        40.7972,
+        40.5574,
+        40.0997,
+        39.7641,
+        39.9901
+      ],
+      "batch_size": 1
+    },
+    {
+      "case": "S2_disconnected",
+      "algorithm": "GA",
+      "seed": 5,
+      "allocated": 20,
+      "unallocated": 25,
+      "score": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "exhaustive_optimum": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "matches_optimum": true,
+      "stats": {
+        "seed": 5,
+        "generations": 60,
+        "evaluations": 11910
+      },
+      "median_ms": 39.9793,
+      "min_ms": 39.8099,
+      "max_ms": 47.4528,
+      "samples_ms": [
+        47.4528,
+        39.9793,
+        39.8099,
+        40.14,
+        39.8439
+      ],
+      "batch_size": 1
+    }
+  ],
+  "planners": [
+    {
+      "algorithm": "Minimax",
+      "depth_plies": 2,
+      "move": [
+        "G1",
+        "S1"
+      ],
+      "score": [
+        20,
+        0,
+        0,
+        -120.0
+      ],
+      "nodes": 31,
+      "leaves": 24,
+      "median_ms": 2.2486,
+      "min_ms": 2.2367,
+      "max_ms": 2.3663,
+      "samples_ms": [
+        2.247,
+        2.2367,
+        2.2758,
+        2.3663,
+        2.2486
+      ],
+      "batch_size": 1
+    },
+    {
+      "algorithm": "Alpha_beta",
+      "depth_plies": 2,
+      "move": [
+        "G1",
+        "S1"
+      ],
+      "score": [
+        20,
+        0,
+        0,
+        -120.0
+      ],
+      "nodes": 16,
+      "leaves": 9,
+      "cutoffs": 5,
+      "median_ms": 0.8832,
+      "min_ms": 0.8719,
+      "max_ms": 0.905,
+      "samples_ms": [
+        0.905,
+        0.8847,
+        0.877,
+        0.8832,
+        0.8719
+      ],
+      "batch_size": 1
+    },
+    {
+      "algorithm": "Minimax",
+      "depth_plies": 4,
+      "move": [
+        "G1",
+        "S1"
+      ],
+      "score": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "nodes": 250,
+      "leaves": 141,
+      "median_ms": 13.7609,
+      "min_ms": 13.6388,
+      "max_ms": 14.0086,
+      "samples_ms": [
+        13.8477,
+        13.6802,
+        13.7609,
+        14.0086,
+        13.6388
+      ],
+      "batch_size": 1
+    },
+    {
+      "algorithm": "Alpha_beta",
+      "depth_plies": 4,
+      "move": [
+        "G1",
+        "S1"
+      ],
+      "score": [
+        20,
+        0,
+        0,
+        -88.0
+      ],
+      "nodes": 103,
+      "leaves": 47,
+      "cutoffs": 37,
+      "median_ms": 5.39,
+      "min_ms": 5.2177,
+      "max_ms": 5.4977,
+      "samples_ms": [
+        5.3502,
+        5.2177,
+        5.39,
+        5.4977,
+        5.3952
+      ],
+      "batch_size": 1
+    }
+  ],
+  "invariants": "PASS: input immutability, stable repeated outputs, valid routes/costs, whole groups, capacity and population conservation",
+  "reference_checks": "PASS: UCS/A* exhaustive route cost, BFS fewest roads, B&B exhaustive assignment score, minimax/alpha-beta agreement"
+}

@@ -1,0 +1,68 @@
+{
+  "selected_model": "custom_ann",
+  "selection_rule": "Validation MacroF1, then HighRecall, then accuracy; alphabetical tie-break.",
+  "validation_scores": {
+    "custom_ann": [
+      0.9370425304600837,
+      0.95,
+      0.9333333333333333
+    ],
+    "decision_tree": [
+      0.6883427030485855,
+      0.5,
+      0.6933333333333334
+    ],
+    "knn": [
+      0.8031539888682747,
+      0.7,
+      0.8
+    ],
+    "library_ann": [
+      0.8624679019146635,
+      0.775,
+      0.86
+    ],
+    "logistic_regression": [
+      0.9099848741639787,
+      0.875,
+      0.9066666666666666
+    ],
+    "naive_bayes": [
+      0.8765873015873016,
+      0.975,
+      0.8666666666666667
+    ]
+  },
+  "data_hashes": {
+    "train": "cb6262ac09422b3284bef094b66757c639bb030d2221f71c70a523e10aa8e4a0",
+    "validation": "80ccca58f3cdecfda6428af42f67a4053283eed1486888636c596f928cf00c30",
+    "test": "02e8e50041e04e0356d32992f47608473582faa06c4b874b68e2ea1d8ed838f7"
+  },
+  "artifact_hashes": {
+    "models/logistic_regression.joblib": "668a7d578f0c7a6f892629d1e8dbf45dddf071b7c3fd5e31367f3a6c2d2b2c3f",
+    "models/decision_tree.joblib": "83c756efef0be9d093f30eefdb180bcd843845e67f52d8c6983c2d4382c1cfe5",
+    "models/naive_bayes.joblib": "75f26a361bebcea04cab3970bf8f8fb38331b282305c03a57cdcd1ea43bd9b6d",
+    "models/knn.joblib": "ba53e50de00abc36e83ad508922bed8a6d4a0fe416c78d74c263d68a4c870173",
+    "models/ann/library_ann.joblib": "44561d6a6fe820b11cb5c6d804b23e27f1d09a57abde0569b3b9a5c50fb35930",
+    "models/ann/weights.npz": "1b79bf692f5b9e0f075da8bad4d038ddf578340bca24888fb3e86dc916b97cee",
+    "models/ann/scaler.joblib": "172a6a73e8f1e718d90daf776745b3602288fe5d013c6d6003a97548d84c891c"
+  },
+  "features": [
+    "water_depth_m",
+    "rainfall_mm",
+    "building_vulnerability",
+    "vulnerable_fraction",
+    "route_access_ratio"
+  ],
+  "labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "architecture": [
+    5,
+    4,
+    3
+  ],
+  "training_scikit_learn": "1.9.1"
+}

@@ -1,0 +1,18 @@
+{
+  "source": "SYNTHETIC simulation; not a real flood forecast",
+  "features": [
+    "rainfall_mm",
+    "route_access_ratio"
+  ],
+  "target": "water_depth_m",
+  "prediction_bounds": [
+    0,
+    3
+  ],
+  "evaluation_split": "validation",
+  "test_evaluated": false,
+  "data_hashes": {
+    "train": "cb6262ac09422b3284bef094b66757c639bb030d2221f71c70a523e10aa8e4a0",
+    "validation": "80ccca58f3cdecfda6428af42f67a4053283eed1486888636c596f928cf00c30"
+  }
+}

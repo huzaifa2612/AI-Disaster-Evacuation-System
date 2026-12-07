@@ -1,0 +1,85 @@
+{
+  "source": "SYNTHETIC simulation; not real disaster reliability",
+  "features": [
+    "water_depth_m",
+    "rainfall_mm",
+    "building_vulnerability",
+    "vulnerable_fraction",
+    "route_access_ratio"
+  ],
+  "labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "architecture": [
+    5,
+    4,
+    3
+  ],
+  "hidden_activation": "tanh",
+  "output_activation": "softmax",
+  "seed": 42,
+  "epochs_run": 1500,
+  "learning_rate": 0.1,
+  "checkpoint_rule": "Lowest validation cross-entropy; checked every 25 epochs and epoch 1",
+  "selected_epoch": 1150,
+  "validation_loss": 0.2393767507019126,
+  "train_accuracy": 0.8471428571428572,
+  "validation_report": {
+    "Low": {
+      "precision": 0.8775510204081632,
+      "recall": 0.9555555555555556,
+      "f1-score": 0.9148936170212766,
+      "support": 45.0
+    },
+    "Medium": {
+      "precision": 0.9365079365079365,
+      "recall": 0.9076923076923077,
+      "f1-score": 0.921875,
+      "support": 65.0
+    },
+    "High": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1-score": 0.9743589743589743,
+      "support": 40.0
+    },
+    "accuracy": 0.9333333333333333,
+    "macro avg": {
+      "precision": 0.9380196523053667,
+      "recall": 0.9377492877492877,
+      "f1-score": 0.9370425304600837,
+      "support": 150.0
+    },
+    "weighted avg": {
+      "precision": 0.9357520786092215,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9337763116021095,
+      "support": 150.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      43,
+      2,
+      0
+    ],
+    [
+      6,
+      59,
+      0
+    ],
+    [
+      0,
+      2,
+      38
+    ]
+  ],
+  "evaluation_split": "validation",
+  "test_evaluated": false,
+  "data_hashes": {
+    "train": "cb6262ac09422b3284bef094b66757c639bb030d2221f71c70a523e10aa8e4a0",
+    "validation": "80ccca58f3cdecfda6428af42f67a4053283eed1486888636c596f928cf00c30"
+  }
+}
